@@ -28,7 +28,7 @@ make build
 
 ## Frontend Connection
 
-The public web app performs anonymous checks through Kastro Lookup and supplementary public DNS queries. It deliberately has no accounts and does not call this service's account endpoints.
+The public web app performs anonymous checks through [Fetch](https://fetch.garmur.is) and supplementary public DNS queries. It deliberately has no accounts and does not call this service's account endpoints.
 
 The backend retains `/api/account/*` and organization APIs for operator deployments. To use its account endpoints separately, apply PostgreSQL migrations, configure the email sender and set `FRONTEND_BASE_URL` to the exact trusted client origin. For local development, the backend runs at `http://localhost:8080`.
 

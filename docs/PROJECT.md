@@ -13,7 +13,7 @@ Users publish DNS changes through their own provider. Scores describe observed D
 
 ## Source and data flow
 
-The [web app](https://github.com/AndriGitDev/dmark-web) and [Go backend](https://github.com/AndriGitDev/dmark-app) form dmark. A public web check currently uses Kastro Lookup for SPF/DMARC evidence and queries public DNS for supplementary records. The public web app does not use account services; the Go backend retains separate organization and account APIs for operator deployments. See the README for deployment configuration, storage behavior and operational limitations.
+The [web app](https://github.com/AndriGitDev/dmark-web) and [Go backend](https://github.com/AndriGitDev/dmark-app) form dmark. A public web check currently uses [Fetch](https://fetch.garmur.is) for SPF/DMARC evidence and queries public DNS for supplementary records. The public web app does not use account services; the Go backend retains separate organization and account APIs for operator deployments. See the README for deployment configuration, storage behavior and operational limitations.
 
 Resource limits protect the service and apply consistently. Contributions should improve accuracy, clear guidance, privacy, accessibility and reproducible operation.
 
