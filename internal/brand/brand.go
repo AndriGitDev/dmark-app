@@ -6,10 +6,8 @@ const (
 	FullProductName = "Dmark"
 	LegacyProduct   = "Meil"
 
-	PrimaryDomain = "dmark.kastro.is"
-	LegacyDomain  = "recordmaster.kastro.is"
-	PrimaryURL    = "https://dmark.kastro.is"
-	LegacyURL     = "https://meil.kastro.is"
+	PrimaryDomain = "dmark.is"
+	PrimaryURL    = "https://dmark.is"
 )
 
 const (

@@ -4,17 +4,16 @@ The production compose file deploys the dmark backend `app` service running `mei
 
 ## Hostnames
 
-Use `dmark.kastro.is` as the current public domain until `dmark.is` is purchased. Keep `recordmaster.kastro.is` as the legacy hostname during the transition.
+Use `dmark.is` as the public domain.
 
 Coolify settings:
 
 1. Create a new application from the GitHub repository `AndriGitDev/dmark-app`.
 2. Select Docker Compose deployment.
 3. Use `infra/coolify/docker-compose.yml` as the compose file.
-4. Set the application domain to `https://dmark.kastro.is`.
-5. Add `https://meil.kastro.is` as a legacy hostname or proxy alias while existing links are still active.
-6. Set the exposed port to `8080` if Coolify asks for it.
-7. Set the health check path to `/healthz` if Coolify asks for it.
+4. Set the application domain to `https://dmark.is`.
+5. Set the exposed port to `8080` if Coolify asks for it.
+6. Set the health check path to `/healthz` if Coolify asks for it.
 
 The compose file assumes Coolify runs Docker Compose with the repository root as `--project-directory`, which is Coolify's default for Git deployments.
 
@@ -39,7 +38,7 @@ APP_VERSION=2026.06.04
 GIT_COMMIT=<full-git-sha>
 BUILD_TIME=<rfc3339-utc-time>
 LETTERMINT_TOKEN=
-LETTERMINT_FROM=dmark <login@dmark.kastro.is>
+LETTERMINT_FROM=dmark <login@dmark.is>
 FRONTEND_ORIGINS=https://dmark.is,https://www.dmark.is
 PUBLIC_CHECKS_PER_MINUTE=12
 AUTH_TOKEN_TTL_MINUTES=15
@@ -70,4 +69,4 @@ The backend does not require browser CORS for the recommended server-side proxy 
 
 DNS:
 
-Point `dmark.kastro.is` and `recordmaster.kastro.is` at the Coolify proxy according to the target server's normal Coolify DNS setup. Coolify should terminate TLS and proxy to the container on port `8080`. The app redirects requests for `recordmaster.kastro.is` to `dmark.kastro.is`.
+Point `dmark.is` at the Coolify proxy according to the target server's normal Coolify DNS setup. Coolify should terminate TLS and proxy to the container on port `8080`.

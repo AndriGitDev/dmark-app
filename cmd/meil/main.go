@@ -120,7 +120,7 @@ func newSyntheticCheckCommand() *cobra.Command {
 		},
 	}
 	cmd.Flags().StringVar(&cfg.FrontendURL, "frontend-url", "https://dmark.is", "public frontend base URL to GET")
-	cmd.Flags().StringVar(&cfg.BackendURL, "backend-url", "https://dmark.kastro.is", "public backend base URL for /healthz and /api/public/scan")
+	cmd.Flags().StringVar(&cfg.BackendURL, "backend-url", "https://dmark.is", "public backend base URL for /healthz and /api/public/scan")
 	cmd.Flags().StringVar(&cfg.ScanDomain, "scan-domain", "kastro.is", "domain used for public scan freshness/schema check")
 	cmd.Flags().StringSliceVar(&cfg.ScanFixtureDomains, "scan-fixture-domain", nil, "additional public scan fixture domains to verify for launch smoke checks")
 	cmd.Flags().StringSliceVar(&scanFixtureExpectStatus, "scan-fixture-expect-status", nil, "expected public scan summary status for a fixture domain as domain=pass|warn|fail|missing|unknown")
