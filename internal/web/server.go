@@ -315,7 +315,6 @@ func NewRouterWithDeps(deps Deps) http.Handler {
 	r := chi.NewRouter()
 	r.Use(securityHeadersMiddleware)
 	r.Use(requestIDMiddleware)
-	r.Use(legacyHostRedirect)
 	r.Use(corsMiddleware(deps.FrontendOrigins))
 	r.Use(deps.SessionManager.LoadAndSave)
 	r.Use(backendOnlySurface)
@@ -1982,28 +1981,6 @@ func configureSessionManager(sessionManager *scs.SessionManager, publicBaseURL s
 	sessionManager.Cookie.SameSite = http.SameSiteLaxMode
 	parsed, err := url.Parse(publicBaseURL)
 	sessionManager.Cookie.Secure = err == nil && strings.EqualFold(parsed.Scheme, "https")
-}
-
-func legacyHostRedirect(next http.Handler) http.Handler {
-	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		host := r.Host
-		if strings.Contains(host, ":") {
-			if parsedHost, _, err := net.SplitHostPort(host); err == nil {
-				host = parsedHost
-			}
-		}
-		if strings.EqualFold(host, brand.LegacyDomain) {
-			target := (&url.URL{
-				Scheme:   "https",
-				Host:     brand.PrimaryDomain,
-				Path:     r.URL.EscapedPath(),
-				RawQuery: r.URL.RawQuery,
-			}).String()
-			http.Redirect(w, r, target, http.StatusMovedPermanently)
-			return
-		}
-		next.ServeHTTP(w, r)
-	})
 }
 
 func backendOnlySurface(next http.Handler) http.Handler {
