@@ -2,7 +2,7 @@ module github.com/AndriGitDev/meil
 
 go 1.26.0
 
-toolchain go1.26.10
+toolchain go1.26.12
 
 require (
 	github.com/alexedwards/scs/v2 v2.9.0
@@ -15,7 +15,7 @@ require (
 	github.com/riverqueue/river/rivertype v0.20.0
 	github.com/spf13/cobra v1.10.2
 	go.opentelemetry.io/otel v1.47.0
-	golang.org/x/net v0.60.0
+	golang.org/x/net v0.64.0
 )
 
 require (
@@ -43,6 +43,6 @@ require (
 	go.uber.org/goleak v1.3.0 // indirect
 	go.uber.org/multierr v1.11.0 // indirect
 	go.yaml.in/yaml/v3 v3.0.5 // indirect
-	golang.org/x/sync v0.23.0 // indirect
-	golang.org/x/text v0.42.0 // indirect
+	golang.org/x/sync v0.25.0 // indirect
+	golang.org/x/text v0.44.0 // indirect
 )
