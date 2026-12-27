@@ -13,6 +13,8 @@ import (
 
 const Prefix = "meil_"
 
+const generatedKeyBytes = 32
+
 var ErrInvalidKey = errors.New("invalid API key")
 
 type Scope string
@@ -48,7 +50,7 @@ type Key struct {
 }
 
 func New() (string, []byte, error) {
-	raw := make([]byte, 32)
+	raw := make([]byte, generatedKeyBytes)
 	if _, err := rand.Read(raw); err != nil {
 		return "", nil, err
 	}
@@ -58,6 +60,20 @@ func New() (string, []byte, error) {
 		return "", nil, err
 	}
 	return key, hash, nil
+}
+
+// ValidateGeneratedFormat checks the format produced by New. It does not
+// establish how an operator-supplied token was generated.
+func ValidateGeneratedFormat(key string) error {
+	encoded, ok := strings.CutPrefix(key, Prefix)
+	if !ok || len(encoded) != base64.RawURLEncoding.EncodedLen(generatedKeyBytes) {
+		return ErrInvalidKey
+	}
+	decoded, err := base64.RawURLEncoding.Strict().DecodeString(encoded)
+	if err != nil || len(decoded) != generatedKeyBytes {
+		return ErrInvalidKey
+	}
+	return nil
 }
 
 func Hash(key string) ([]byte, error) {
