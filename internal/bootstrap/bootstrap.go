@@ -63,8 +63,8 @@ func Run(ctx context.Context, store Store, cfg Config) (Result, error) {
 	if apiKeyToken == "" {
 		return Result{}, fmt.Errorf("BOOTSTRAP_API_KEY_TOKEN is required when bootstrap is configured")
 	}
-	if _, err := apikeys.Hash(apiKeyToken); err != nil {
-		return Result{}, fmt.Errorf("BOOTSTRAP_API_KEY_TOKEN is invalid: %w", err)
+	if err := apikeys.ValidateGeneratedFormat(apiKeyToken); err != nil {
+		return Result{}, fmt.Errorf("BOOTSTRAP_API_KEY_TOKEN must use the generated API key format: %w", err)
 	}
 	if apiKeyName == "" {
 		apiKeyName = "frontend-proxy"

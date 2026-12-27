@@ -72,11 +72,16 @@ func TestRunValidatesCompleteConfiguration(t *testing.T) {
 		{name: "missing organization", cfg: Config{OwnerEmail: "owner@example.com", APIKeyToken: validToken}},
 		{name: "missing token", cfg: Config{OwnerEmail: "owner@example.com", OrganizationName: "DMARK"}},
 		{name: "invalid token", cfg: Config{OwnerEmail: "owner@example.com", OrganizationName: "DMARK", APIKeyToken: "not-a-meil-" + "key"}},
+		{name: "short prefixed token", cfg: Config{OwnerEmail: "owner@example.com", OrganizationName: "DMARK", APIKeyToken: apikeys.Prefix + "short"}},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			if _, err := Run(context.Background(), &fakeStore{}, tt.cfg); err == nil {
+			store := &fakeStore{}
+			if _, err := Run(context.Background(), store, tt.cfg); err == nil {
 				t.Fatal("Run error = nil, want validation error")
+			}
+			if store.calls != 0 {
+				t.Fatalf("store calls = %d, want 0", store.calls)
 			}
 		})
 	}
